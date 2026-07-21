@@ -1,17 +1,499 @@
 ---
+import "../styles/global.css";
 
+const socialLinks = {
+  linkedin: "https://www.linkedin.com/in/marcelogonzales/",
+  instagram: "https://www.instagram.com/celogonzales/",
+};
+
+const heroPosters = [
+  {
+    src: "/images/posters/poster-01.webp",
+    alt: "URTF Poster design by Marcelo Gonzales Montoya",
+  },
+  {
+    src: "/images/posters/poster-02.webp",
+    alt: "Turkiye Poster design by Marcelo Gonzales Montoya",
+  },
+  {
+    src: "/images/posters/poster-03.webp",
+    alt: "Jobs Poster design by Marcelo Gonzales Montoya",
+  },
+  {
+    src: "/images/posters/poster-04.webp",
+    alt: "Uzbekistan Poster design by Marcelo Gonzales Montoya",
+  },
+];
+
+/*
+ * Repeating the first poster at the end allows the slideshow
+ * to loop without a visible jump.
+ */
+const slideshowPosters = [...heroPosters, heroPosters[0]];
+
+const categories = [
+  {
+    id: "campaigns",
+    number: "(1)",
+    title: "Campaigns & Reports",
+    description: "Flagship publications and regional campaigns.",
+  },
+  {
+    id: "video",
+    number: "(2)",
+    title: "Video & Multimedia",
+    description: "Video production, photography, and digital storytelling.",
+  },
+  {
+    id: "executive",
+    number: "(3)",
+    title: "Executive Communications",
+    description: "Leadership content, interviews, events, and studio production.",
+  },
+  {
+    id: "data",
+    number: "(4)",
+    title: "Data Visualization",
+    description: "Interactive graphics, visual analysis, and experimentation.",
+  },
+  {
+    id: "personal",
+    number: "(5)",
+    title: "Personal Projects",
+    description: "Independent film, photography, illustration, and design.",
+  },
+];
+
+const projects = [
+  {
+    category: "campaigns",
+    title: "TIDES of Change",
+    type: "Flagship report launch",
+    description:
+      "Regional campaign translating economic productivity research into accessible visual and digital content.",
+    image: "/images/projects/tides-of-change.webp",
+    mediaType: "image",
+    alt: "TIDES of Change campaign materials",
+    url: "https://www.worldbank.org/en/region/eca/publication/tides-of-change-igniting-productivity-growth-in-europe-and-central-asia",
+  },
+  {
+    category: "campaigns",
+    title: "Europe and Central Asia Economic Updates",
+    type: "Regional communications",
+    description:
+      "Multimedia launch packages supporting regional economic reports across regional and global social media channels.",
+    image: "/images/projects/update.mp4",
+    mediaType: "video",
+    alt: "Europe and Central Asia Economic Update campaign materials",
+    url: "https://www.instagram.com/p/DQ_oK80DlOe/",
+  },
+
+  {
+    category: "video",
+    title: "Powering an Energy-Secure Future Across Central Asia",
+    type: "Immersive story",
+    description:
+      "Multimedia story exploring regional energy cooperation and the transition toward a more secure and sustainable energy future.",
+    image: "/images/projects/central-asia-energy.mp4",
+    mediaType: "video",
+    alt: "Powering an Energy-Secure Future Across Central Asia",
+    url: "https://www.worldbank.org/en/news/immersive-story/2026/02/17/powering-an-energy-secure-future-across-central-asia",
+  },
+  {
+    category: "video",
+    title: "Türkiye at 75",
+    type: "Immersive multimedia story",
+    description:
+      "Interactive anniversary story combining archival material, photography, and video.",
+    image: "/images/projects/turkiye-75.webp",
+    mediaType: "image",
+    alt: "Türkiye at 75 immersive multimedia story",
+    url: "https://www.worldbank.org/en/country/turkey/brief/the-world-bank-and-turkiye-celebrating-75-years-of-partnership",
+  },
+
+  {
+    category: "executive",
+    title: "Vice President Communications",
+    type: "Leadership content",
+    description:
+      "Video, photography, event recaps, and social content supporting regional executive communications.",
+    image: "/images/projects/vp-communications.webp",
+    mediaType: "image",
+    alt: "Executive communications video production",
+  },
+  {
+    category: "executive",
+    title: "Executive Studio Production",
+    type: "Recording + Editing",
+    description:
+      "Professional studio interviews for institutional communications.",
+    image: "/images/projects/executive-studio.mp4",
+    mediaType: "video",
+    alt: "Executive recording studio",
+  },
+
+  {
+    category: "data",
+    title: "Mend the Gap Report",
+    type: "Report design and data visualization",
+    description:
+      "Translating research and quantitative findings into bite-sized accessible report highlights.",
+    image: "/images/projects/mend-the-gap.webp",
+    mediaType: "image",
+    alt: "Mend the Gap report design and data visualization",
+    url: "https://www.worldbank.org/en/region/eca/publication/mend-the-gap-unleash-potential-addressing-barriers-to-women-economic-opportunities-in-europe-and-central-asia",
+  },
+  {
+    category: "data",
+    title: "6 Years in Concerts",
+    type: "Personal data visualization",
+    description:
+      "Six years of live music, exploring artists, venues, locations, frequency, and listening patterns.",
+    image: "/images/projects/six-years-in-concerts.webp",
+    mediaType: "image",
+    alt: "Six Years in Concerts data visualization",
+    url: "https://public.tableau.com/app/profile/marcelo.gonzales.montoya/viz/6YearsofConcerts/Dashboard1",
+  },
+
+  {
+    category: "personal",
+    title: "El Mundial",
+    type: "Short film",
+    description:
+      "Postcards from France-Paraguay | July 4, 2026",
+    image: "/images/projects/el-mundial.mp4",
+    mediaType: "video",
+    alt: "El Mundial photography and film project",
+    url: "https://www.instagram.com/p/DajNDT8zqkP/",
+  },
+  {
+    category: "personal",
+    title: "Gassie",
+    type: "Campaign design",
+    description:
+      "A mascot concept developed in 2022 for an anti-gas building electrification campaign.",
+    image: "/images/projects/gassie.webp",
+    mediaType: "image",
+    alt: "Gassie electrification campaign mascot",
+  },
+];
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+<link
+  rel="icon"
+  type="image/svg+xml"
+  href="/MG-green.svg"
+/>
+
+<link
+  rel="icon"
+  type="image/png"
+  href="/MG-green.png"
+/>
+    <meta
+      name="description"
+      content="Portfolio of Marcelo Gonzales Montoya, a multimedia producer and strategic communications professional."
+    />
+
+    <title>Marcelo Gonzales Montoya — Multimedia Producer</title>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand-name" href="/" aria-label="Marcelo Gonzales Montoya, homepage">
+        Marcelo Gonzales Montoya
+      </a>
+
+      <div class="header-signature" aria-hidden="true">
+        <img
+          src="/images/MG-transparent.svg"
+          alt="signature"
+        />
+      </div>
+
+      <nav class="top-navigation" aria-label="Primary navigation">
+        <a
+          href={socialLinks.linkedin}
+          target="_blank"
+          rel="noreferrer"
+        >
+          LinkedIn
+        </a>
+
+        <a
+          href={socialLinks.instagram}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Instagram
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="poster-showcase">
+          <div class="poster-track">
+            {
+              slideshowPosters.map((poster, index) => (
+                <img
+                  class="poster-slide"
+                  src={poster.src}
+                  alt={index === heroPosters.length ? "" : poster.alt}
+                  aria-hidden={index === heroPosters.length ? "true" : undefined}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            Visual storytelling<br />
+            for complex ideas.
+          </h1>
+        </div>
+      </section>
+
+      <section class="selected-work" aria-labelledby="work-title">
+        <div class="section-label">
+          <p id="work-title">Selected work</p>
+          <p>Open a section</p>
+        </div>
+
+        <div class="accordion-list">
+          {
+            categories.map((category, categoryIndex) => {
+              const categoryProjects = projects.filter(
+                (project) => project.category === category.id,
+              );
+
+              const startsOpen = categoryIndex === 0;
+
+              return (
+                <section
+                  class:list={[
+                    "work-accordion",
+                    startsOpen && "is-open",
+                  ]}
+                  id={category.id}
+                >
+                  <button
+                    class="accordion-trigger"
+                    id={`trigger-${category.id}`}
+                    type="button"
+                    aria-expanded={startsOpen ? "true" : "false"}
+                    aria-controls={`panel-${category.id}`}
+                  >
+                    <span class="accordion-number">
+                      {category.number}
+                    </span>
+
+                    <span class="accordion-heading">
+                      <strong>{category.title}</strong>
+                      <span>{category.description}</span>
+                    </span>
+
+                    <span class="accordion-meta">
+                      <span
+                        class="accordion-symbol"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </button>
+
+                  <div
+                    class="accordion-panel"
+                    id={`panel-${category.id}`}
+                    role="region"
+                    aria-labelledby={`trigger-${category.id}`}
+                    aria-hidden={startsOpen ? "false" : "true"}
+                  >
+                    <div class="accordion-panel-inner">
+                      <div class="project-grid">
+                        {categoryProjects.map((project) => (
+                          <article class="project-card">
+                           <div class="project-image">
+  {project.mediaType === "video" ? (
+    <video
+      src={project.image}
+      aria-label={project.alt}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+    />
+  ) : (
+    <img
+      src={project.image}
+      alt={project.alt}
+      loading="lazy"
+    />
+  )}
+</div>
+
+                            <div class="project-information">
+                              <p class="project-type">{project.type}</p>
+
+                              <h2>
+                                {
+                                  project.url ? (
+                                    <a
+                                      href={project.url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      aria-label={`${project.title} — opens in a new tab`}
+                                    >
+                                      {project.title}
+                                    </a>
+                                  ) : (
+                                    project.title
+                                  )
+                                }
+                              </h2>
+
+                              <p>{project.description}</p>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <section
+        class="about-section"
+        id="about"
+        aria-label="About Marcelo Gonzales Montoya"
+      >
+        <div class="section-label">
+          <p>About</p>
+          <p>Washington, DC</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="profile-image">
+            <img
+              src="/images/profile.jpeg"
+              alt="Portrait of Marcelo Gonzales Montoya"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <p class="about-copy">
+            I’m a communications professional specializing in multimedia
+            production, digital communications, and visual storytelling. At
+            the World Bank Group, I turn complex policy and research into
+            human-centered narratives through video, photography, motion
+            graphics, immersive stories, and campaign content supporting
+            international development.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Marcelo Gonzales Montoya</p>
+      <p>{new Date().getFullYear()}</p>
+    </footer>
+
+    <script>
+      const playProjectVideos = (container: Element) => {
+        const videos =
+          container.querySelectorAll<HTMLVideoElement>(
+            ".project-image video",
+          );
+
+        videos.forEach((video) => {
+          video.muted = true;
+          video.defaultMuted = true;
+          video.loop = true;
+          video.playsInline = true;
+
+          video.play().catch(() => {
+            // Autoplay may be delayed until the video is ready.
+          });
+        });
+      };
+
+      const pauseProjectVideos = (container: Element) => {
+        const videos =
+          container.querySelectorAll<HTMLVideoElement>(
+            ".project-image video",
+          );
+
+        videos.forEach((video) => {
+          video.pause();
+        });
+      };
+
+      const accordionTriggers =
+        document.querySelectorAll<HTMLButtonElement>(
+          ".accordion-trigger",
+        );
+
+      accordionTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const accordion =
+            trigger.closest<HTMLElement>(".work-accordion");
+
+          if (!accordion) {
+            return;
+          }
+
+          const panelId = trigger.getAttribute("aria-controls");
+          const panel = panelId
+            ? document.getElementById(panelId)
+            : null;
+
+          const isOpen = accordion.classList.toggle("is-open");
+
+          trigger.setAttribute(
+            "aria-expanded",
+            String(isOpen),
+          );
+
+          panel?.setAttribute(
+            "aria-hidden",
+            String(!isOpen),
+          );
+
+          if (isOpen) {
+            playProjectVideos(accordion);
+          } else {
+            pauseProjectVideos(accordion);
+          }
+        });
+      });
+
+      document
+        .querySelectorAll<HTMLElement>(
+          ".work-accordion.is-open",
+        )
+        .forEach((accordion) => {
+          playProjectVideos(accordion);
+        });
+    </script>
+  </body>
 </html>
