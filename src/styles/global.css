@@ -164,19 +164,22 @@ main,
   text-transform: uppercase;
 }
 .header-signature {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+
+  width: clamp(44px, 5vw, 64px);
+  min-width: 0;
+  overflow: visible;
 }
 
 .header-signature img {
   display: block;
+  width: 100%;
   max-width: 100%;
-  max-height: 100%;
-  width: auto;
   height: auto;
+  object-fit: contain;
 }
 .top-navigation {
   display: flex;
@@ -762,8 +765,9 @@ transform: translateX(36px);
   .header-signature {
     justify-self: end;
 
-    width: 54px;
-    height: 34px;
+    width: clamp(46px, 14vw, 64px);
+    height: auto;
+    overflow: visible;
   }
 
   .top-navigation {
@@ -785,6 +789,8 @@ transform: translateX(36px);
 
   .poster-showcase {
     left: 0;
+    transform: none;
+    justify-self: center;
 
     width: min(82%, 360px);
     max-width: 360px;
@@ -793,6 +799,7 @@ transform: translateX(36px);
   .hero-copy {
     left: 0;
     order: -1;
+    transform: none;
 
     width: 100%;
     margin-left: 0;
@@ -863,10 +870,9 @@ transform: translateX(36px);
     scroll-behavior: auto;
   }
 
-.poster-track {
-  display: flex;
-  animation: poster-slideshow 20s infinite reverse;
-}
+  .poster-track {
+    animation: none;
+  }
 
   .accordion-panel,
   .accordion-symbol,
